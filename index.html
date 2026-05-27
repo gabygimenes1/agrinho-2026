@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperação de Áreas Degradadas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2d5016 0%, #4a8c2d 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background-color: #1a3a0f;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: #7fd657;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        section {
+            margin-bottom: 60px;
+        }
+        
+        section h2 {
+            color: #2d5016;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #7fd657;
+            padding-bottom: 10px;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .card h3 {
+            color: #4a8c2d;
+            margin-bottom: 10px;
+        }
+        
+        .benefits-list {
+            list-style-position: inside;
+            margin-top: 15px;
+        }
+        
+        .benefits-list li {
+            margin: 10px 0;
+            padding-left: 10px;
+        }
+        
+        .benefits-list li:before {
+            content: "✓ ";
+            color: #7fd657;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        
+        .techniques-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .technique-card {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8f5e9 100%);
+            border-left: 4px solid #4a8c2d;
+            padding: 20px;
+            border-radius: 4px;
+        }
+        
+        .technique-card h4 {
+            color: #2d5016;
+            margin-bottom: 10px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: #7fd657;
+            color: #1a3a0f;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            margin-top: 15px;
+        }
+        
+        .cta-button:hover {
+            background-color: #6ab845;
+        }
+        
+        footer {
+            background-color: #1a3a0f;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-box {
+            background-color: #f0f7e8;
+            border: 2px solid #7fd657;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-box .number {
+            font-size: 2.5em;
+            color: #2d5016;
+            font-weight: bold;
+        }
+        
+        .stat-box .label {
+            color: #4a8c2d;
+            margin-top: 10px;
+        }
+        
+        .image-section {
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .image-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .card-grid, .techniques-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌱 Recuperação de Áreas Degradadas</h1>
+        <p>Restaurando a saúde do nosso planeta</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#introducao">Introdução</a></li>
+            <li><a href="#importancia">Importância</a></li>
+            <li><a href="#tecnicas">Técnicas</a></li>
+            <li><a href="#beneficios">Benefícios</a></li>
+            <li><a href="#acao">Ação</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <section id="introducao">
+            <h2>O que é Recuperação de Áreas Degradadas?</h2>
+            <p>
+                A recuperação de áreas degradadas é um conjunto de práticas e estratégias ambientais 
+                voltadas para restaurar ecossistemas que foram prejudicados pelo uso inadequado do solo, 
+                poluição, desmatamento ou outras atividades humanas. O objetivo é restaurar a 
+                biodiversidade, a qualidade do solo e a função ecológica dessas áreas.
+            </p>
+            <p style="margin-top: 15px;">
+                Este é um desafio crucial para o século XXI, especialmente considerando as mudanças 
+                climáticas e a perda acelerada de habitats naturais em todo o mundo.
+            </p>
+        </section>
+        
+        <section id="importancia">
+            <h2>Por que é Importante?</h2>
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="number">30%</div>
+                    <div class="label">Das terras degradadas globalmente</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">1 bilhão</div>
+                    <div class="label">De pessoas afetadas pela degradação</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">2050</div>
+                    <div class="label">Meta para restauração de áreas</div>
+                </div>
+            </div>
+            <p>
+                A degradação do solo não afeta apenas o meio ambiente - impacta diretamente a segurança 
+                alimentar, a disponibilidade de água doce e a qualidade de vida das comunidades que 
+                dependem da terra. Recuperar essas áreas é essencial para a sustentabilidade do planeta.
+            </p>
+        </section>
+        
+        <section id="tecnicas">
+            <h2>Principais Técnicas de Recuperação</h2>
+            <div class="techniques-grid">
+                <div class="technique-card">
+                    <h4>🌲 Reflorestamento</h4>
+                    <p>Plantio de árvores nativas para restaurar cobertura florestal e restaurar habitats.</p>
+                </div>
+                <div class="technique-card">
+                    <h4>🌾 Recuperação de Solo</h4>
+                    <p>Uso de técnicas como adição de matéria orgânica e controle de erosão.</p>
+                </div>
+                <div class="technique-card">
+                    <h4>💧 Restauração Hídrica</h4>
+                    <p>Limpeza e recuperação de rios, lagos e wetlands para restaurar ciclos hídricos.</p>
+                </div>
+                <div class="technique-card">
+                    <h4>🌻 Regeneração Natural</h4>
+                    <p>Permitir que a natureza se recupere naturalmente com proteção adequada.</p>
+                </div>
+                <div class="technique-card">
+                    <h4>🐝 Conservação de Biodiversidade</h4>
+                    <p>Proteção de espécies nativas e criação de corredores ecológicos.</p>
+                </div>
+                <div class="technique-card">
+                    <h4>♻️ Agroecologia</h4>
+                    <p>Práticas agrícolas sustentáveis que melhoram a saúde do solo.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="beneficios">
+            <h2>Benefícios da Recuperação</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🌍 Ambiental</h3>
+                    <ul class="benefits-list">
+                        <li>Redução de emissões de CO₂</li>
+                        <li>Aumento da biodiversidade</li>
+                        <li>Melhoria da qualidade do ar</li>
+                        <li>Proteção de recursos hídricos</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>👥 Social</h3>
+                    <ul class="benefits-list">
+                        <li>Geração de empregos verdes</li>
+                        <li>Melhoria da qualidade de vida</li>
+                        <li>Segurança alimentar</li>
+                        <li>Preservação cultural</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>💰 Econômico</h3>
+                    <ul class="benefits-list">
+                        <li>Economia de recursos naturais</li>
+                        <li>Valorização de terras</li>
+                        <li>Turismo ecológico</li>
+                        <li>Redução de custos futuros</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section id="acao">
+            <h2>Como Você Pode Ajudar?</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🌱 No Seu Quintal</h3>
+                    <p>Plante árvores nativas, crie um jardim sustentável e proteja a vegetação local.</p>
+                </div>
+                <div class="card">
+                    <h3>🤝 Na Sua Comunidade</h3>
+                    <p>Participe de projetos de reflorestamento e organize ações de limpeza ambiental.</p>
+                </div>
+                <div class="card">
+                    <h3>📢 Educação</h3>
+                    <p>Compartilhe conhecimento sobre recuperação ambiental e conscientize outros.</p>
+                </div>
+                <div class="card">
+                    <h3>🗳️ Política</h3>
+                    <p>Apoie políticas ambientais e legislação para proteção de áreas degradadas.</p>
+                </div>
+                <div class="card">
+                    <h3>💚 Consumo Consciente</h3>
+                    <p>Escolha produtos sustentáveis e apoie empresas com práticas ambientais responsáveis.</p>
+                </div>
+                <div class="card">
+                    <h3>🎓 Aprenda Mais</h3>
+                    <p>Estude sobre ecologia, sustentabilidade e técnicas de recuperação ambiental.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section style="background-color: #f0f7e8; padding: 40px; border-radius: 8px; text-align: center;">
+            <h2>Juntos Podemos Fazer a Diferença</h2>
+            <p style="font-size: 1.1em; margin: 20px 0;">
+                A recuperação de áreas degradadas não é uma tarefa apenas para especialistas. 
+                Cada ação conta, desde plantar uma árvore até influenciar políticas públicas.
+            </p>
+            <a href="#" class="cta-button">Comece Agora!</a>
+        </section>
+    </div>
+    
+    <footer>
+        <p>&copy; 2026 - Recuperação de Áreas Degradadas | Todos os direitos reservados</p>
+        <p style="margin-top: 10px; opacity: 0.8;">Criado com 💚 para um planeta mais sustentável</p>
+    </footer>
+</body>
+</html>
